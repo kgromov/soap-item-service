@@ -51,14 +51,34 @@
                 <groupId>com.sun.xml.ws</groupId>
                 <artifactId>jaxws-maven-plugin</artifactId>
                 <version>4.0.2</version>
-                <configuration>
-                    <servicename>org.kgromov.ItemService</servicename>
-                </configuration>
                 <executions>
                     <execution>
+                        <id>wsgen</id>
                         <goals>
                             <goal>wsgen</goal>
                         </goals>
+                        <configuration>
+                            <sei>org.kgromov.ItemService</sei>
+                            <genWsdl>true</genWsdl>
+                            <keep>true</keep>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>wsimport</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>wsimport</goal>
+                        </goals>
+                        <configuration>
+                            <wsdlUrls>
+                                <wsdlUrl>http://localhost:8080/ws/ItemService?wsdl</wsdlUrl>
+                            </wsdlUrls>
+                            <packageName>org.kgromov.client</packageName>
+                            <sourceDestDir>${project.build.directory}/generated-sources/wsimport</sourceDestDir>
+                            <keep>true</keep>
+                            <verbose>true</verbose>
+                            <extension>true</extension>
+                        </configuration>
                     </execution>
                 </executions>
             </plugin>
